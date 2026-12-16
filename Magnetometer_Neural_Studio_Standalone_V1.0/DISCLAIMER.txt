@@ -1,5 +1,23 @@
 Magnetometer Neural Studio V1.0 BETA (161226) - DISCLAIMER
 
+IMPORTANT: THIS IS AN EXPERIMENT
+
+Magnetometer Neural Studio is an experimental machine-learning project. Its neural network teaches itself
+from a limited record (one amateur magnetometer, at one site, mostly off scale) and tries to find the
+patterns in it. What it reports is what the network learned, not a definitive or authoritative account of
+the Earth's magnetic field or of geomagnetism.
+
+- The results are approximations. They can be imprecise, incomplete or simply wrong, and they depend on
+  the data chosen, the network design and random chance in training.
+- The values are the logged volts, not calibrated field strengths. At Lichfield the record is dominated by
+  the sensor being off scale and by local man-made disturbance; the network models that, not the Sun.
+- Where a result agrees with established geomagnetism (for example a daily solar-quiet curve), that is a
+  check on the method, not new confirmation of the physics. Where it disagrees, the most likely
+  explanation is a limitation of the instrument, the method or the data, not a discovery.
+
+For anything important, use calibrated observatory data (for example BGS or INTERMAGNET) and the
+peer-reviewed literature.
+
 PERMANENT BETA. This is amateur-produced software, given free in the hope that it is useful, with NO GUARANTEE of
 any kind. No liability is accepted for any damage or loss from its use (to your data, computer or anything else), and its
 security is not guaranteed. Use it at your own risk.

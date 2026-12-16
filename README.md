@@ -1,5 +1,8 @@
 # Magnetometer Neural Studio
 
+> [!WARNING]
+> **Experimental machine-learning project.** Magnetometer Neural Studio's neural network teaches itself from a limited record (one amateur magnetometer at one site, mostly off scale) and looks for the patterns in it. Its results are approximations that can be imprecise or wrong. They are **not an authoritative account of the Earth's magnetic field**, and the values are logged volts, not calibrated field strengths. Where they agree with established geomagnetism, that is a check on the method. Where they disagree, the likeliest cause is a limitation of the instrument, the method or the data. For anything important, use calibrated observatory data (for example BGS or INTERMAGNET) and the peer-reviewed literature. See [DISCLAIMER.txt](DISCLAIMER.txt).
+
 Magnetometer records from a **UKRAA magnetometer** (two channels, LabJack U3 logger, Radio-SkyPipe `.spd` files) checked minute by minute, modelled with a small neural network and shown in 3D. Built for the magnetometer at **Lichfield Radio Observatory** (UK).
 
 Andrew Thornett ([astronomy.me.uk](https://astronomy.me.uk)), with the assistance of Claude AI (Anthropic). Free software, GNU AGPL-3.0. **Permanent beta**: see [DISCLAIMER.txt](DISCLAIMER.txt). Not made or endorsed by UKRAA.
