@@ -1,0 +1,55 @@
+[
+ {"id": "title", "title": "", "lines": [
+  ["A year and a half of magnetometer data from Lichfield Radio Observatory, checked minute by minute and modelled with a neural network.",
+   "<prosody pitch='+3%'>A year and a half of magnetometer data from Lichfield Radio Observatory,</prosody> <prosody pitch='+8%'>checked minute by minute, and modelled with a neural network.</prosody>", "Hazel"],
+  ["Three hundred and forty-eight Radio-SkyPipe files, two channels, logged every 30 seconds and later ten times a second.",
+   "<prosody pitch='+4%'>Three hundred and forty eight Radio Sky Pipe files.</prosody> <prosody pitch='-2%'>Two channels, logged every thirty seconds, and later, ten times a second.</prosody>", "George"]]},
+ {"id": "health", "title": "Instrument health", "lines": [
+  ["First, what was the sensor doing? Every column is one hour. Green means the field was inside the sensor's range.",
+   "<prosody pitch='+10%'>First: what was the sensor actually doing?</prosody> <prosody pitch='+0%'>Every column here is one hour.</prosody> <prosody pitch='+5%'>Green means the field was inside the sensor's range.</prosody>", "Hazel"],
+  ["Orange means the output was stuck at its five-volt limit. Channel one was in range for only 11 percent of the logged time.",
+   "<prosody pitch='+2%'>Orange means the output was stuck at its five volt limit.</prosody> <prosody pitch='+8%' rate='-4%'>Channel one was in range for only eleven percent of the logged time.</prosody>", "George"]]},
+ {"id": "field", "title": "The field landscape", "lines": [
+  ["Here is the output itself, every half hour. The flat plateaus are the sensor pinned at its limits, for months at a time.",
+   "<prosody pitch='+4%'>Here is the output itself, every half hour.</prosody> <prosody pitch='+0%'>The flat plateaus are the sensor, pinned at its limits,</prosody> <prosody pitch='+6%'>for months at a time.</prosody>", "Hazel"],
+  ["Only August to October 2025, and a few days in December, show the field moving inside the range.",
+   "<prosody pitch='+0%'>Only August to October twenty twenty five, and a few days in December,</prosody> <prosody pitch='+6%'>show the field moving inside the range.</prosody>", "George"]]},
+ {"id": "jumps", "title": "Jumps in the record", "lines": [
+  ["Even in range, the record is full of jumps: the output leaps forty millivolts or more within a few seconds.",
+   "<prosody pitch='+8%'>Even in range, the record is full of jumps.</prosody> <prosody pitch='+0%'>The output leaps forty millivolts or more, within a few seconds.</prosody>", "George"],
+  ["The Earth's field does not do that. So when do the jumps happen? Fewest at three in the morning, most in the evening.",
+   "<prosody pitch='+2%'>The Earth's field does not do that.</prosody> <prosody pitch='+12%'>So when do the jumps happen?</prosody> <prosody pitch='+0%'>Fewest at three in the morning.</prosody> <prosody pitch='+8%'>Most in the evening.</prosody>", "Hazel"]]},
+ {"id": "week", "title": "The human week", "lines": [
+  ["And twice as many at weekends as on a Wednesday. That is the rhythm of people, not of the Sun.",
+   "<prosody pitch='+6%'>And twice as many at weekends, as on a Wednesday.</prosody> <prosody pitch='+10%' rate='-4%'>That is the rhythm of people, not of the Sun.</prosody>", "Hazel"],
+  ["Cars, doors, appliances, metal moved near the sensor: local magnetic disturbance.",
+   "<prosody pitch='+0%'>Cars. Doors. Appliances. Metal moved near the sensor.</prosody> <prosody pitch='+6%'>Local magnetic disturbance.</prosody>", "George"]]},
+ {"id": "network", "title": "The neural network", "lines": [
+  ["So that is what the neural network models. An ensemble of five small networks, trained with PyTorch, on top of a simple daily and weekly rhythm.",
+   "<prosody pitch='+6%'>So that is what the neural network models.</prosody> <prosody pitch='+0%'>An ensemble of five small networks, trained with Pie Torch,</prosody> <prosody pitch='+2%'>on top of a simple daily and weekly rhythm.</prosody>", "George"],
+  ["This surface is its jump rate for every hour of the week. The white points are what was actually seen.",
+   "<prosody pitch='+4%'>This surface is its jump rate, for every hour of the week.</prosody> <prosody pitch='+6%'>The white points are what was actually seen.</prosody>", "Hazel"]]},
+ {"id": "scores", "title": "Tested on weeks it never saw", "lines": [
+  ["Every fifth week was hidden from training. On those weeks the rhythm alone does worse than guessing a constant rate.",
+   "<prosody pitch='+2%'>Every fifth week was hidden from training.</prosody> <prosody pitch='+0%'>On those weeks, the rhythm alone does worse than guessing a constant rate.</prosody>", "Hazel"],
+  ["The network, which watches the last few hours, explains 19 percent of the hourly jumps. Modest, but real.",
+   "<prosody pitch='+6%'>The network, which watches the last few hours,</prosody> <prosody pitch='+4%'>explains nineteen percent of the hourly jumps.</prosody> <prosody pitch='+10%' rate='-5%'>Modest, but real.</prosody>", "George"]]},
+ {"id": "spec", "title": "Pulsation spectrogram", "lines": [
+  ["The fast data, split into periods from half a second to three minutes: five thousand seven hundred ten-minute spectra.",
+   "<prosody pitch='+4%'>The fast data, split into periods from half a second to three minutes.</prosody> <prosody pitch='+0%'>Five thousand seven hundred ten minute spectra.</prosody>", "George"],
+  ["Geomagnetic pulsations would live at the long-period end, but local noise fills the whole band.",
+   "<prosody pitch='+2%'>Geomagnetic pulsations would live at the long period end,</prosody> <prosody pitch='+6%'>but local noise fills the whole band.</prosody>", "Hazel"]]},
+ {"id": "daily", "title": "The daily curve", "lines": [
+  ["What about the Sun's own daily swing of the field? Only thirteen whole days were in range, and they disagree.",
+   "<prosody pitch='+12%'>What about the Sun's own daily swing of the field?</prosody> <prosody pitch='+0%'>Only thirteen whole days were in range,</prosody> <prosody pitch='+4%'>and they disagree.</prosody>", "Hazel"],
+  ["A model fitted to the others cannot predict the day left out. Honestly: the daily curve is not detected here.",
+   "<prosody pitch='+0%'>A model fitted to the others cannot predict the day left out.</prosody> <prosody pitch='+8%' rate='-4%'>Honestly: the daily curve is not detected here.</prosody>", "George"]]},
+ {"id": "advice", "title": "What would help", "lines": [
+  ["So the next step is clear: re-centre the sensor's offset, and move it tens of metres from the house, cars and wiring.",
+   "<prosody pitch='+6%'>So the next step is clear.</prosody> <prosody pitch='+0%'>Re-centre the sensor's offset,</prosody> <prosody pitch='+4%'>and move it tens of metres from the house, cars and wiring.</prosody>", "George"],
+  ["Bury it to steady its temperature, and the same network will show when the site is quiet enough.",
+   "<prosody pitch='+2%'>Bury it, to steady its temperature,</prosody> <prosody pitch='+8%'>and the same network will show when the site is quiet enough.</prosody>", "Hazel"]]},
+ {"id": "outro", "title": "", "lines": [
+  ["Magnetometer Neural Studio: GNU Radio, small blocks and Standalone versions, an offline bundle, and this 3D model. Free, on GitHub.",
+   "<prosody pitch='+6%'>Magnetometer Neural Studio.</prosody> <prosody pitch='+0%'>Gnu Radio, small blocks, and standalone versions, an offline bundle, and this 3D model.</prosody> <prosody pitch='+10%'>Free, on GitHub.</prosody>", "Hazel"]]}
+]

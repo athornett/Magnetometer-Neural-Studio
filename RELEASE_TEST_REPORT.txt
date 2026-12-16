@@ -1,0 +1,18 @@
+Magnetometer Neural Studio V1.0 - release test report (16 Dec 2026)
+
+Tested on Windows 10 Pro, Python 3.14 (Standalone) and radioconda GNU Radio 3.10.12 (Python 3.12).
+Data: D:\Radio_Astro_Data\Magnetometer, 348 Radio-SkyPipe .spd files, 19 Oct 2024 - 18 May 2026.
+
+1. Standalone self-test (magnetometer_studio.py --selftest, synthetic .spd file): OK
+   off-scale, step and spike detection, run finding, spectra, Sq fit recovery, network forward pass.
+2. Standalone (grlite) main flowgraph, Run with training on the real data: OK
+   test weeks (298 in-range hours): hourly jumps explained, rhythm alone -15.2 %, network +19.2 %;
+   noise level explained, rhythm alone -22.1 %, network +6.4 %; hour-profile correlation 0.55.
+3. Standalone (grlite) small-blocks flowgraph, Run with the saved model: OK, same test figures.
+4. GNU Radio grcc 3.10.12: both flowgraphs compile (only the usual "no throttle" warning);
+   generated programs create all blocks and start the flowgraph.
+5. 3D model page: all five views (health, field, activity, spectrogram, daily curve) render with data.
+
+Honest result: the sensor was off scale for most of the record (CH1 87.9 %, CH2 93.3 % of logged minutes),
+and what remains is dominated by local, man-made magnetic disturbance following the household day and week.
+The daily solar-quiet (Sq) curve was not reliably detected. See the Manual for recommendations.

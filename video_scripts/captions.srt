@@ -1,0 +1,84 @@
+1
+00:00:02,500 --> 00:00:11,328
+A year and a half of magnetometer data from Lichfield Radio Observatory, checked minute by minute and modelled with a neural network.
+
+2
+00:00:11,828 --> 00:00:20,140
+Three hundred and forty-eight Radio-SkyPipe files, two channels, logged every 30 seconds and later ten times a second.
+
+3
+00:00:26,123 --> 00:00:35,988
+First, what was the sensor doing? Every column is one hour. Green means the field was inside the sensor's range.
+
+4
+00:00:36,488 --> 00:00:43,657
+Orange means the output was stuck at its five-volt limit. Channel one was in range for only 11 percent of the logged time.
+
+5
+00:00:49,641 --> 00:00:59,081
+Here is the output itself, every half hour. The flat plateaus are the sensor pinned at its limits, for months at a time.
+
+6
+00:00:59,581 --> 00:01:05,829
+Only August to October 2025, and a few days in December, show the field moving inside the range.
+
+7
+00:01:11,813 --> 00:01:18,802
+Even in range, the record is full of jumps: the output leaps forty millivolts or more within a few seconds.
+
+8
+00:01:19,302 --> 00:01:28,895
+The Earth's field does not do that. So when do the jumps happen? Fewest at three in the morning, most in the evening.
+
+9
+00:01:34,879 --> 00:01:41,900
+And twice as many at weekends as on a Wednesday. That is the rhythm of people, not of the Sun.
+
+10
+00:01:42,400 --> 00:01:50,591
+Cars, doors, appliances, metal moved near the sensor: local magnetic disturbance.
+
+11
+00:01:56,574 --> 00:02:05,388
+So that is what the neural network models. An ensemble of five small networks, trained with PyTorch, on top of a simple daily and weekly rhythm.
+
+12
+00:02:05,888 --> 00:02:13,316
+This surface is its jump rate for every hour of the week. The white points are what was actually seen.
+
+13
+00:02:19,300 --> 00:02:27,367
+Every fifth week was hidden from training. On those weeks the rhythm alone does worse than guessing a constant rate.
+
+14
+00:02:27,867 --> 00:02:35,073
+The network, which watches the last few hours, explains 19 percent of the hourly jumps. Modest, but real.
+
+15
+00:02:41,057 --> 00:02:48,612
+The fast data, split into periods from half a second to three minutes: five thousand seven hundred ten-minute spectra.
+
+16
+00:02:49,112 --> 00:02:55,487
+Geomagnetic pulsations would live at the long-period end, but local noise fills the whole band.
+
+17
+00:03:01,471 --> 00:03:09,088
+What about the Sun's own daily swing of the field? Only thirteen whole days were in range, and they disagree.
+
+18
+00:03:09,588 --> 00:03:16,033
+A model fitted to the others cannot predict the day left out. Honestly: the daily curve is not detected here.
+
+19
+00:03:22,017 --> 00:03:29,409
+So the next step is clear: re-centre the sensor's offset, and move it tens of metres from the house, cars and wiring.
+
+20
+00:03:29,909 --> 00:03:36,148
+Bury it to steady its temperature, and the same network will show when the site is quiet enough.
+
+21
+00:03:42,132 --> 00:03:55,000
+Magnetometer Neural Studio: GNU Radio, small blocks and Standalone versions, an offline bundle, and this 3D model. Free, on GitHub.
+
