@@ -1,0 +1,44 @@
+Magnetometer Neural Studio V1.3 BETA (261226) - LICENSING
+
+Copyright (C) 2026 Andrew Thornett (astronomy.me.uk), with the assistance of Claude AI (Anthropic).
+
+Magnetometer Neural Studio is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
+General Public License version 3 as published by the Free Software Foundation (AGPL-3.0-only). The full text is in
+LICENSE.txt. It comes WITHOUT ANY WARRANTY; see DISCLAIMER.txt.
+
+What is covered: the flowgraphs (.grc) and everything embedded in them, the Python modules, the Standalone launcher
+and engine, the installer scripts and the manuals. Parts from Andrew Thornett's other programs, under the same
+licence: the Standalone engine grlite (RadioScope / 1420MHz Galaxy Studio / 1420MHz Neural Studio), the layout
+of 143MHz Meteor Scatter Studio and the clock rule of VLF SID Neural Studio.
+
+Third-party files carried with it keep their own licences: three.js r128 and OrbitControls (MIT licence,
+Copyright 2010-2021 three.js authors), inside mg_viewer_html and in lib/ of the 3D model; the licence text is below. The
+Python packages (numpy, scipy, PyQt5, matplotlib, Pillow, PyYAML, PyTorch) are not part of it and keep their own licences.
+
+The films are made by LRO Film Maker V1.1 by Andrew Thornett, which is part of this program. It uses NumPy (BSD
+licence) and Pillow (MIT-CMU licence), the voices that belong to Windows, and FFmpeg (LGPL/GPL, ffmpeg.org) if that is
+installed on the computer. FFmpeg is not supplied with this program.
+
+UKRAA is the UK Radio Astronomy Association; this program is not made or endorsed by it - it reads the
+record of a magnetometer of UKRAA design. Radio-SkyPipe is a program of Radio-Sky Publishing, which has nothing to do with
+this one either.
+
+If you change the program and let other people use it over a network, the AGPL asks you to offer them its source.
+
+---------------------------------------------------------------------------------------------------------------------
+three.js and OrbitControls - The MIT License
+
+Copyright (c) 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

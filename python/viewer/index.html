@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only
+     Magnetometer Neural Studio - the 3D model page. Copyright (C) 2026 Andrew Thornett. GNU AGPL-3.0.
+     three.js r128 and OrbitControls (MIT licence, (C) three.js authors) are loaded from lib/ (or the internet). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Magnetometer Neural Studio V1.3 BETA (261226) - 3D model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#070b16;--panel:#0d1428;--line:#22304f;--ink:#eef2f8;--mute:#9fb0c8;--acc:#3ee0b0;--warm:#ff9a3c;--hot:#ff4d6d;--cool:#7fc4ff;--gold:#ffd166}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:10px 18px;background:#050812;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;font-weight:700}
+header h1 span{color:var(--acc)}
+header .sub{color:var(--mute);font-size:13px}
+#tabs{display:flex;gap:6px;padding:8px 18px;border-bottom:1px solid var(--line);background:#0a0f1f;flex-wrap:wrap}
+#tabs button{background:#121b34;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+#tabs button.on{background:var(--acc);color:#04120d;border-color:var(--acc);font-weight:700}
+#tabs .ch{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+#stage{display:flex;height:calc(100vh - 106px);min-height:520px}
+#view{position:relative;flex:1;overflow:hidden}
+#view canvas{display:block}
+aside{width:380px;background:var(--panel);border-left:1px solid var(--line);padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.5}
+aside h2{font-size:17px;margin:0 0 8px}
+aside h3{font-size:14px;margin:16px 0 6px;color:var(--acc)}
+aside p{margin:6px 0;color:#d4dceb}
+aside table{border-collapse:collapse;width:100%;font-size:12.5px}
+aside td{padding:3px 4px;border-bottom:1px solid #1a2542}
+aside td.n{text-align:right;font-variant-numeric:tabular-nums}
+.k{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#legend{position:absolute;right:14px;bottom:14px;background:#070b16cc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;max-width:420px}
+#legend .bar{height:10px;width:180px;border-radius:3px;margin:4px 0}
+.lab{position:absolute;transform:translate(-50%,-50%);color:var(--ink);font-size:12.5px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000,0 0 6px #000}
+.lab.dim{color:var(--mute);font-size:11.5px}
+#mark{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);background:var(--gold);color:#1a1200;font-weight:700;font-size:14px;padding:6px 14px;border-radius:8px;text-align:center;max-width:92%}
+#hint{position:absolute;left:14px;bottom:12px;color:var(--mute);font-size:12px}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+footer{font-size:11.5px;color:var(--mute);padding:6px 18px;border-top:1px solid var(--line)}
+</style>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}
+</script>
+<script>
+if(!window.THREE||!THREE.OrbitControls){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>');}
+</script>
+<script src="data.js"></script>
+</head>
+<body>
+<header><h1>Magnetometer <span>Neural Studio</span> V1.3 BETA</h1><div class="sub" id="hsub"></div></header>
+<div id="tabs">
+ <button data-v="health">Instrument health</button>
+ <button data-v="field">Field landscape</button>
+ <button data-v="activity">Local activity (network)</button>
+ <button data-v="spec">Pulsation spectrogram</button>
+ <button data-v="daily">Daily curve</button>
+ <div class="ch">Channel <button data-c="0">CH1</button><button data-c="1">CH2</button></div>
+</div>
+<div id="stage">
+ <div id="view"><div id="loading">Loading the 3D model...</div><div id="mark" style="display:none"></div><div id="legend"></div><div id="hint">Drag to turn, right-drag to move, wheel to zoom.</div></div>
+ <aside id="side"></aside>
+</div>
+<footer id="foot"></footer>
+<script>
+{
+const D=window.MG_DATA, M=D.meta;
+const D2R=Math.PI/180;
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor(0x070b16);
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x070b16,260,560);
+const camera=new THREE.PerspectiveCamera(42,1,0.1,2000);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=0.08;
+scene.add(new THREE.AmbientLight(0xffffff,0.55));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(60,120,80);scene.add(sun);
+const sun2=new THREE.DirectionalLight(0x88aaff,0.3);sun2.position.set(-80,40,-60);scene.add(sun2);
+let group=new THREE.Group();scene.add(group);
+let labels=[];
+function clearView(){scene.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});group=new THREE.Group();scene.add(group);labels.forEach(l=>l.el.remove());labels=[]}
+function label(text,x,y,z,cls){const el=document.createElement('div');el.className='lab'+(cls?' '+cls:'');el.innerHTML=text;view.appendChild(el);const l={el,p:new THREE.Vector3(x,y,z)};labels.push(l);return l}
+function placeLabels(){const w=view.clientWidth,h=view.clientHeight;for(const l of labels){const v=l.p.clone().project(camera);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;l.el.style.display=vis&&!l.hide?'block':'none';l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px'}}
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+window.addEventListener('resize',resize);
+
+const lerpc=(a,b,u)=>a.clone().lerp(b,u);
+function ramp(stops){const cs=stops.map(s=>new THREE.Color(s));return u=>{u=Math.max(0,Math.min(1,u))*(cs.length-1);const i=Math.min(Math.floor(u),cs.length-2);return lerpc(cs[i],cs[i+1],u-i)}}
+const RAMP_FIELD=ramp(['#1b2a6b','#2266c4','#3ee0b0','#ffd166','#ff4d6d']);
+const RAMP_ACT=ramp(['#0e3b5c','#1f8fb3','#3ee0b0','#ffd166','#ff9a3c','#ff4d6d']);
+const RAMP_SPEC=ramp(['#081028','#2a1a6e','#7a2ea0','#e0457b','#ffa34d','#fff3b0']);
+const dayStr=d=>new Date(d*86400000).toISOString().slice(0,10);
+const monStr=d=>new Date(d*86400000).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const STC={good:'#3ee0b0',high:'#ff9a3c',low:'#5b6cff',step:'#ff4d6d',spike:'#f0f',none:'#1a2238'};
+const fmt=(x,n=1)=>x==null||!isFinite(x)?'-':Number(x).toFixed(n);
+const pct=x=>x==null||!isFinite(x)?'-':(100*x).toFixed(1)+' %';
+let CH=0, VIEW='health';
+
+function grid(x0,x1,z0,z1,nx,nz,col){const g=new THREE.Group();const m=new THREE.LineBasicMaterial({color:col||0x22304f,transparent:true,opacity:0.6});
+  for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx;g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,0,z0),new THREE.Vector3(x,0,z1)]),m))}
+  for(let j=0;j<=nz;j++){const z=z0+(z1-z0)*j/nz;g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x0,0,z),new THREE.Vector3(x1,0,z)]),m))}
+  group.add(g)}
+function surface(nx,nz,fx,fz,fy,fcol,opts){ // fy(i,j) -> height or null
+  const pos=[],col=[],idx=[];const id=new Int32Array(nx*nz).fill(-1);let k=0;
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const y=fy(i,j);if(y==null||!isFinite(y))continue;id[i*nz+j]=k++;pos.push(fx(i),y,fz(j));const c=fcol(i,j,y);col.push(c.r,c.g,c.b)}
+  for(let i=0;i<nx-1;i++)for(let j=0;j<nz-1;j++){const a=id[i*nz+j],b=id[(i+1)*nz+j],c=id[(i+1)*nz+j+1],d=id[i*nz+j+1];if(a>=0&&b>=0&&c>=0)idx.push(a,b,c);if(a>=0&&c>=0&&d>=0)idx.push(a,c,d)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+  const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:!!(opts&&opts.opacity),opacity:(opts&&opts.opacity)||1}));group.add(mesh);
+  if(opts&&opts.wire){const w=new THREE.LineSegments(new THREE.WireframeGeometry(g),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.06}));group.add(w)}
+  return mesh}
+function line(pts,color,width,opacity){const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:opacity!=null,opacity:opacity==null?1:opacity}));group.add(l);return l}
+function tube(pts,color,r){if(pts.length<2)return null;const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])));const m=new THREE.Mesh(new THREE.TubeGeometry(c,Math.max(pts.length*3,20),r,8,false),new THREE.MeshLambertMaterial({color,emissive:color,emissiveIntensity:0.25}));group.add(m);return m}
+
+// ------------------------------------------------------------------------------------------ views
+const W=150, DZ=36;
+const views={};
+
+views.health={title:'Instrument health',cam:[[0,0,0],190,-38,38],build(){
+  const H=D.health,nd=H.nd,codes=H.ch[CH];
+  const geo=new THREE.BoxGeometry(1,1,1);const mat=new THREE.MeshLambertMaterial({vertexColors:false});
+  const n=codes.length;const im=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff}),n);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3();let k=0;
+  const dx=W/nd,dz=DZ/24;
+  for(let d=0;d<nd;d++)for(let h=0;h<24;h++){const c=codes[d*24+h];if(c<0)continue;const st=Math.floor(c/10),g=c%10;
+    let hgt,col;if(st===0){hgt=0.6+g*0.55;col=STC.good}else if(st===2){hgt=0.35;col=STC.high}else if(st===5){hgt=0.35;col=STC.low}else if(st===3){hgt=0.6+g*0.55;col=STC.step}else if(st===4){hgt=0.6+g*0.55;col=STC.spike}else continue;
+    s.set(dx*0.92,hgt,dz*0.9);p.set(-W/2+d*dx+dx/2,hgt/2,-DZ/2+h*dz+dz/2);m4.compose(p,q,s);im.setMatrixAt(k,m4);im.setColorAt(k,new THREE.Color(col));k++}
+  im.count=k;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;group.add(im);
+  grid(-W/2,W/2,-DZ/2,DZ/2,1,4);
+  for(let h=0;h<=24;h+=6)label(String(h).padStart(2,'0')+' UTC',-W/2-7,0,-DZ/2+h*dz,'dim');
+  let lastm='';for(let d=0;d<nd;d+=1){const ms=monStr(H.d0+d);if(ms!==lastm&&new Date((H.d0+d)*86400000).getUTCDate()<=1){label(ms,-W/2+d*dx,0,DZ/2+4,'dim');lastm=ms}}
+  this.legend=`<b>Each hour of ${D.meta.channels[CH]}</b><br><span class="k" style="background:${STC.good}"></span>in range (height = share of good minutes)<br><span class="k" style="background:${STC.high}"></span>off scale: at the top limit (above 4.98 V)<br><span class="k" style="background:${STC.low}"></span>off scale: at the bottom limit (below 0.08 V)<br><span class="k" style="background:${STC.step}"></span>in range but with steps (jumps)<br>gaps: nothing logged`;
+}};
+
+views.field={title:'Field landscape',cam:[[0,4,0],205,-32,34],build(){
+  const F=D.field,nd=F.nd,nb=F.nb,v=F.ch[CH];const dx=W/nd,dz=DZ/nb,Y=4.2;
+  surface(nd,nb,i=>-W/2+i*dx,j=>-DZ/2+j*dz,(i,j)=>{const x=v[i*nb+j];return x==null?null:x/1000*Y},(i,j,y)=>{const x=v[i*nb+j]/1000;return (x>4.98||x<0.08)?new THREE.Color(x>4.98?STC.high:STC.low):RAMP_FIELD(x/5)},{wire:false});
+  grid(-W/2,W/2,-DZ/2,DZ/2,1,4);
+  for(let k=0;k<=5;k++){label(k+' V',-W/2-6,k*Y,-DZ/2,'dim');line([[-W/2,k*Y,-DZ/2],[-W/2,k*Y,DZ/2]],0x22304f,1,0.5)}
+  let lastm='';for(let d=0;d<nd;d++){const ms=monStr(F.d0+d);if(ms!==lastm&&new Date((F.d0+d)*86400000).getUTCDate()<=1){label(ms,-W/2+d*dx,0,DZ/2+4,'dim');lastm=ms}}
+  for(let h=0;h<=24;h+=12)label(String(h).padStart(2,'0')+' UTC',W/2+7,0,-DZ/2+h/24*DZ,'dim');
+  label('top limit 5 V',W*0.25,5*Y+2,0);
+  this.legend=`<b>${D.meta.channels[CH]} output, half-hour means</b><div class="bar" style="background:linear-gradient(90deg,#1b2a6b,#2266c4,#3ee0b0,#ffd166,#ff4d6d)"></div>0 V &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 V<br><span class="k" style="background:${STC.high}"></span>flat plateau = stuck at the top limit<br><span class="k" style="background:${STC.low}"></span>floor = stuck at the bottom limit`;
+}};
+
+views.activity={title:'Local magnetic activity',cam:[[0,6,0],112,-40,32],build(){
+  const A=D.activity.ch[CH];if(!A){label('No model for this channel',0,5,0);this.legend='';return}
+  const net=A.net,obs=A.obs;const WX=70,WZ=42;let mx=1,top=1;(net||obs).forEach(r=>r.forEach(x=>mx=Math.max(mx,x||0)));obs.forEach(r=>r.forEach(x=>top=Math.max(top,x||0)));const Y=Math.min(16/mx,26/top),tick=[1,2,5,10,20,50].find(k=>mx/k<=6)||100;
+  if(net)surface(7,24,i=>-WX/2+i*WX/6,j=>-WZ/2+j*WZ/23,(i,j)=>net[i][j]*Y,(i,j,y)=>RAMP_ACT(net[i][j]/Math.max(mx,1)),{wire:true});
+  const sg=new THREE.SphereGeometry(0.55,12,10);
+  for(let i=0;i<7;i++)for(let j=0;j<24;j++){const o=obs[i][j];if(o==null)continue;const m=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({color:0xffffff}));m.position.set(-WX/2+i*WX/6,o*Y,-WZ/2+j*WZ/23);group.add(m);
+    line([[-WX/2+i*WX/6,o*Y,-WZ/2+j*WZ/23],[-WX/2+i*WX/6,(net?net[i][j]:0)*Y,-WZ/2+j*WZ/23]],0xffffff,1,0.35)}
+  grid(-WX/2,WX/2,-WZ/2,WZ/2,6,23);
+  WD.forEach((w,i)=>label(w,-WX/2+i*WX/6,0,WZ/2+3,'dim'));
+  for(let h=0;h<24;h+=3)label(String(h).padStart(2,'0')+':00',WX/2+6,0,-WZ/2+h*WZ/23,'dim');
+  label('UK clock time',WX/2+6,0,WZ/2+3,'dim');
+  for(let k=0;k<=Math.ceil(mx/tick)*tick;k+=tick)label(k+' /h',-WX/2-5,k*Y,-WZ/2,'dim');
+  this.legend=`<b>Jumps per in-range hour, ${D.meta.channels[CH]}</b><div class="bar" style="background:linear-gradient(90deg,#0e3b5c,#1f8fb3,#3ee0b0,#ffd166,#ff9a3c,#ff4d6d)"></div>${net?'surface: the neural network (a typical hour of that weekday, UK clock time)<br>white balls: observed average (hours with data), lines: difference':'white balls: observed average (hours with data, UK clock time); this run has no neural network'}`;
+}};
+
+views.spec={title:'Pulsation spectrogram',cam:[[0,3,0],150,-48,30],build(){
+  const S=D.spec,c=S.ch[CH];if(!c||!c.n){label('No fast data in range for this channel',0,5,0);this.legend='';return}
+  const n=c.n,nb=S.f.length,dx=W/n,dz=DZ/nb,Y=2.0;const lo=S.lo,hi=S.hi;
+  surface(n,nb,i=>-W/2+i*dx,j=>-DZ/2+j*dz,(i,j)=>{const v=c.p[i*nb+j];return v==null?null:(v/100-lo)*Y},(i,j,y)=>{const v=c.p[i*nb+j];return RAMP_SPEC((v/100-lo)/(hi-lo))},{});
+  grid(-W/2,W/2,-DZ/2,DZ/2,1,4);
+  [0,4,8,12,16,19].forEach(j=>{const f=S.f[j];label(f>=0.1?(1/f).toFixed(1)+' s':(1/f).toFixed(0)+' s',W/2+7,0,-DZ/2+j*dz,'dim')});
+  label('period',W/2+7,0,DZ/2+3,'dim');
+  let last='';c.t.forEach((t,i)=>{const s=dayStr(Math.floor(t/24)).slice(0,7);if(s!==last){label(monStr(Math.floor(t/24)),-W/2+i*dx,0,DZ/2+4,'dim');last=s}});
+  this.legend=`<b>Power of ${D.meta.channels[CH]}, 0.5 s to 170 s periods</b><div class="bar" style="background:linear-gradient(90deg,#081028,#2a1a6e,#7a2ea0,#e0457b,#ffa34d,#fff3b0)"></div>low &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; high (log scale)<br>one column per hour of 0.1-s data in range (hours without are left out)`;
+}};
+
+views.daily={title:'Daily curve',cam:[[0,4,6],165,-42,26],build(){
+  const C=D.daily[CH];if(!C||!C.per_day_mV){label('Fewer than 3 whole days in range',0,5,0);this.legend='';return}
+  const nb=C.lt.length,nd=C.per_day_mV.length,WX=96,WZ=Math.min(84,Math.max(16,nd*3.2)),every=Math.ceil(nd/(nd>26?7:26)),Y=0.16;
+  C.per_day_mV.forEach((r,k)=>{const pts=[];r.forEach((v,j)=>{if(v!=null)pts.push([-WX/2+C.lt[j]/24*WX,v*Y,-WZ/2+k*WZ/Math.max(nd-1,1)])});const col=new THREE.Color().setHSL(0.47+0.25*k/nd,0.7,0.6);line(pts,col,1,nd>40?0.5:0.85);if(k%every===0)label(C.dates[k],WX/2+9,0,-WZ/2+k*WZ/Math.max(nd-1,1),'dim')});
+  const zf=WZ/2+8;
+  const mean=[],up=[],dn=[];C.mean_mV.forEach((v,j)=>{if(v==null)return;const x=-WX/2+C.lt[j]/24*WX;mean.push([x,v*Y,zf]);up.push([x,(v+C.se_mV[j])*Y,zf]);dn.push([x,(v-C.se_mV[j])*Y,zf])});
+  tube(mean,0xffffff,0.35);line(up,0xffffff,1,0.45);line(dn,0xffffff,1,0.45);
+  const sq=C.sq_mV.map((v,j)=>[-WX/2+(j+0.5)/C.sq_mV.length*WX,v*Y,zf+3]);tube(sq,0xffd166,0.3);
+  grid(-WX/2,WX/2,-WZ/2,zf+3,8,1);
+  for(let h=0;h<=24;h+=3)label(String(h).padStart(2,'0')+' h',-WX/2+h/24*WX,0,zf+7,'dim');
+  label('local time',0,0,zf+11,'dim');
+  for(const mv of [-200,-100,0,100,200])label((mv>0?'+':'')+mv+' mV',-WX/2-8,mv*Y,zf,'dim');
+  this.legend=`<b>${D.meta.channels[CH]}: whole days in range, each with its own straight line removed</b><br>thin lines: the ${nd} days &nbsp;&nbsp;white: their mean ± 1 standard error<br><span class="k" style="background:#ffd166"></span>Sq (solar-quiet) model: on days left out it explains ${pct(C.explained_left_out)} of the variance`;
+}};
+
+// ------------------------------------------------------------------------------------------ side panel
+function side(){const s=M.summary;const ch=M.channels[CH];const c=M.counts[CH];const met=M.metrics||{};const t=met.test||{};
+  const daily=D.daily[CH]||{};
+  let h=`<h2>${views[VIEW].title}</h2><p>${M.station} · ${M.instrument}</p>`;
+  const PR=(M.profile||[])[CH]||{hour:[]},hh=k=>String(k).padStart(2,'0')+':00',lo=PR.hour.indexOf(Math.min(...PR.hour)),hi=PR.hour.indexOf(Math.max(...PR.hour));
+  const mons=(M.in_range_months||[]).map(m=>new Date(m+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}));
+  h+={health:`<p>What the sensor was doing, hour by hour, ${s.first} to ${s.last}. The logger ran for ${(s.logged_minutes/1440).toFixed(0)} days. ${ch} was in range for <b>${pct(c.good/Math.max(c.logged,1))}</b> of the logged minutes: for ${pct(c['off scale']/Math.max(c.logged,1))} its output sat at the limit of the amplifier or ADC, so the field was beyond the range the sensor was set to.</p><p>The ADC steps by about ${fmt(M.adc_lsb_mV,1)} mV; quiet noise is ${fmt(M.quiet_noise_mV,1)} mV within a minute.</p>`,
+   field:`<p>The output itself, every half-hour of every day. Flat plateaus are the sensor stuck at its limits. The field was inside the range for 20 hours or more in ${mons.join(', ')||'no month'}.</p>`,
+   activity:`<p>A <b>jump</b> is a change of the output by ${M.settings.step_min_v*1000} mV or more within a few seconds that stays (a step) or comes back (a spike). The Earth's field does not jump in seconds, so jumps are <b>local magnetic disturbance</b>: vehicles, doors, appliances, metal moved near the sensor. In these recordings ${ch} has the fewest around ${hh(lo)} and the most around ${hh(hi)} (UK clock time). A sensor near a house shows in this way when it is busy: think of that before you publish this page.</p><p>The neural network (an ensemble of 5) learns the jump rate and the noise of every hour from the hour, the weekday, the season, the sensor's level and how disturbed the last 1, 3 and 24 hours were, on top of a simple daily/weekly rhythm model.</p>`,
+   spec:`<p>The fast data (several readings a second) split into periods from 0.5 s to 170 s, every hour the channel was in range. Geomagnetic pulsations (Pc3-Pc5, 10-600 s) live at the long-period end; local disturbance and the instrument's noise fill the rest.</p>`,
+   daily:`<p>The quiet-day (Sq) daily variation is made by ionospheric currents under the Sun: at about 53 N the horizontal field dips near local noon and the declination swings east then west, by a few tens of nT. ${daily.days||0} whole days of ${ch} were in range${daily.per_day_mV?'; an Sq model fitted to all but one of them explains '+pct(daily.explained_left_out)+' of the variance of the day left out':', too few to look for it'}. ${!daily.per_day_mV?'':M.invented?'(0 % is no better than a flat line.) This example has a daily curve hidden in it, and the model finds it.':!(daily.explained_left_out>0.2)?'(0 % is no better than a flat line.) Their curves disagree: <b>the daily variation is not reliably detected</b> in this record. Local disturbance and the sensor\'s drift are larger.':'<b>Part of the daily variation may be seen here</b>: compare it with a calibrated observatory before relying on it.'}</p>`}[VIEW];
+  h+=`<h3>The instrument (${ch})</h3><table>
+   <tr><td>minutes logged</td><td class="n">${c.logged.toLocaleString('en-GB')}</td></tr>
+   <tr><td><span class="k" style="background:${STC.good}"></span>in range</td><td class="n">${pct(c.good/c.logged)}</td></tr>
+   <tr><td><span class="k" style="background:${STC.high}"></span>off scale</td><td class="n">${pct(c['off scale']/c.logged)}</td></tr>
+   <tr><td><span class="k" style="background:${STC.step}"></span>step / <span class="k" style="background:${STC.spike}"></span>spike minutes</td><td class="n">${c.step.toLocaleString('en-GB')} / ${c.spike.toLocaleString('en-GB')}</td></tr>
+   <tr><td>clean runs of 2 h or more</td><td class="n">${c.runs} (${(c.in_runs/60).toFixed(0)} h)</td></tr></table>`;
+  if(!M.network)h+='<h3>The neural network</h3><p>This run has none: PyTorch was not installed, or there were too few hours in range to train one.</p>';
+  else h+=`<h3>The neural network: test weeks (never seen)</h3>${M.network_invented&&!M.invented?'<p style="color:var(--gold)"><b>This network learned the pattern of an invented example, not of this place. What it says about hours and days means nothing here.</b></p>':''}<p style="margin:2px 0 6px">${M.network||''}${M.network_made?', made '+M.network_made.slice(0,10):''}</p><table>
+   <tr><td></td><td class="n">rhythm</td><td class="n">network</td></tr>
+   <tr><td>hourly jumps: deviance explained</td><td class="n">${pct(t.jumps_explained_rhythm)}</td><td class="n"><b>${pct(t.jumps_explained_network)}</b></td></tr>
+   <tr><td>noise level: variance explained</td><td class="n">${pct(t.noise_explained_rhythm)}</td><td class="n"><b>${pct(t.noise_explained_network)}</b></td></tr>
+   <tr><td>hour-of-day profile, r</td><td class="n"></td><td class="n">${fmt(t.r_hour_profile_network,2)}</td></tr></table>
+   <p style="color:var(--mute);font-size:12px">${M.metric_note}</p>`;
+  const K=M.clock||{};if(K.files){const day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    h+=`<h3>The clock of the recordings</h3><p>${K.rule==='recorded'?'Times left as recorded in the files.':(K.rule==='utc'?'The logging PC ran on UTC':'The logging PC followed UK clock time'+(K.utc_from?' until '+day(K.utc_from)+' and UTC from then on':''))+'; the times are put right with the time setting stored in each file.'} ${K.files_put_right?`<b>${K.files_put_right} of ${K.files} files</b> were out:`:'No times were changed.'}</p>`;
+    if(K.periods&&K.periods.length)h+='<table>'+K.periods.map(q=>`<tr><td>${day(q.first)} to ${day(q.last)}</td><td class="n">${q.files} files</td><td class="n">${q.minutes_added>0?'+':''}${q.minutes_added} min</td></tr>`).join('')+'</table>';
+    h+=`<p style="color:var(--mute);font-size:12px">${K.save_time_agrees} of ${K.files} files now end at the moment Windows saved them.${K.save_time_hours_out?' <b style="color:var(--hot)">'+K.save_time_hours_out+' end whole hours away from it: check the clock setting.</b>':''} Days and hours in the health and field views are UTC; the rhythm of jumps is in UK clock time; the daily curve is in local solar time.</p>`}
+  $('#side').innerHTML=h}
+
+function setView(v,c){if(v)VIEW=v;if(c!=null)CH=c;clearView();const V=views[VIEW];V.legend='';V.build();$('#legend').innerHTML=V.legend;$('#legend').style.display=V.legend?'block':'none';
+  document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+  document.querySelectorAll('#tabs button[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===CH));
+  side();if(!APP.noCamReset){const [tg,d,az,el]=V.cam;camAt(tg,d,az,el)}}
+function camAt(tg,dist,az,el){const a=az*D2R,e=el*D2R;camera.position.set(tg[0]+dist*Math.cos(e)*Math.sin(a),tg[1]+dist*Math.sin(e),tg[2]+dist*Math.cos(e)*Math.cos(a));controls.target.set(tg[0],tg[1],tg[2]);camera.lookAt(controls.target)}
+document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.querySelectorAll('#tabs button[data-c]').forEach(b=>b.onclick=()=>setView(null,+b.dataset.c));
+$('#hsub').textContent=`${M.station} · ${M.instrument} · ${M.summary.first} to ${M.summary.last}`;
+$('#foot').textContent=M.credit;
+if(M.invented){$('#mark').textContent='INVENTED EXAMPLE - made up by the program, nothing here was measured';$('#mark').style.display='block'}
+function draw(){renderer.render(scene,camera);placeLabels()}
+function loop(){requestAnimationFrame(loop);controls.update();draw()}
+const APP=window.APP={setView,camAt,draw,views,scene,camera,controls,renderer,get CH(){return CH},get VIEW(){return VIEW},group:()=>group,label,labels:()=>labels,noCamReset:false};
+$('#loading').remove();resize();setView('health',0);loop();
+window.VID_READY=true;
+}
+</script>
+</body>
+</html>

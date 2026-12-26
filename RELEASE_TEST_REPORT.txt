@@ -1,0 +1,139 @@
+Magnetometer Neural Studio V1.3 BETA (261226) - release test report
+
+Date:   26 December 2026
+PC:     Windows 10 Pro (64-bit), shared with many other programs during the tests, so times are not typical
+Files:  an unpacked copy of this release, in a folder with a space in its path, unless something else is said
+Method: test programs press the buttons of the real window, without showing it on the screen
+
+V1.3 adds the button "Make a film...": a tour of the program, the results of the last run, or both, spoken by two synthesised
+voices. Nothing else is new. A comparison with V1.2, block by block, shows changes only in the lines that give the version, in
+the texts and in the three new blocks lro_film, film_pack and snippet_film. The network of the invented example and its results
+are the same files. So V1.2's report, below, still holds.
+
+
+WHAT PASSED
+
+ 1. V1.2's window test, only the version numbers in it changed. It works with the invented example and compares the window and
+    the files with the results in this release:
+      Main flowgraph, Standalone engine, Python 3.14, with training, two days of recordings, the offline bundle's choice of
+      results and the three manual buttons: 59 checks, 0 failed.
+      Main flowgraph, compiled by grcc and run in GNU Radio 3.10.12 (Python 3.12): 36 checks, 0 failed.
+      Small-blocks flowgraph in the same GNU Radio, the three manual buttons only: 28 checks, 0 failed.
+    These three used a test version made a few hours earlier. It differs from this release only in the words of the films, in
+    one correction in the block film_pack, and in the manuals and licence notes.
+    Then with the files of this release:
+      Main flowgraph in the same GNU Radio: 35 checks, 0 failed.
+      Small-blocks flowgraph, Standalone engine, Python 3.13: 35 checks, 0 failed.
+ 2. The invented example, analysed by pressing "Try the invented example": in Python 3.14 all 1,342 numbers of the report are
+    exactly those of V1.2's published report. In other Pythons some of them differ by a millionth of a billionth: rounding.
+ 3. The start files of the Standalone version, its check file and the warning about changed flowgraphs: 8 checks, 0 failed.
+ 4. The command lines of chapter 11 of the manuals, with the Standalone's Python (3.13): 8 checks, 0 failed. The same figures
+    and the same 3D page as in this release.
+ 5. The films in the Standalone version, both flowgraphs, driven by a script:
+      Nothing loaded: the tour is prepared, 14 scenes, 6.5 minutes. For a film of results the program says what to do first.
+      The invented example: results, 14 scenes, 5.6 minutes; both, 26 scenes. Asked for 2, 5 and 10 minutes, the films last
+      2.1, 5.2 to 5.3 and 5.6 to 10.5 minutes. A film is shorter than asked when there is no more to say.
+      Fifteen sets of data, most of them awkward, among them: the figures of the real recordings (not in this release), one
+      channel only, no jumps, everything off scale, a flat line, a wrong clock, one file only, two files, copies of the same
+      file, days far apart, a network that fits badly. Each gives a film that fits the data, or a plain message.
+    All words were read, and one picture of every scene was looked at.
+ 6. One whole film of 2 minutes ("both", with the invented example) was made and heard by a speech recogniser: 264 words,
+    97.7 % as in the subtitles.
+ 7. The films in GNU Radio 3.10.12: the tour was prepared seven times in the main flowgraph and seven times in the small blocks,
+    each time after a fresh start. No fault and no standstill. The second window that the program builds for the pictures of the
+    tour asks Windows for no sound input, serial port or receiver.
+ 8. Privacy: the package, with everything packed inside it, was searched for the station's exact position, for the real
+    recordings and their results, for networks trained on them and for personal details: nothing found. Every sentence with an
+    hour, a weekday or a word like "at home" was read: they speak of the invented workshop, of the calendar, or are advice.
+    The films of results give no hours, weekdays or dates of local disturbance.
+ 9. The offline bundle: its installer was run in a scratch folder with spaces in its name, from the bundle's ZIP. It found the
+    bundle, downloaded nothing, installed the bundle's own Python 3.12.12 and the packages, and passed its self-test. The Python
+    that other LRO programs share was not touched. After that test only this report and the checksum lists were changed.
+
+
+WHAT WAS NOT TESTED
+
+ - The program's own button and .bat that make an offline bundle. This release's bundle was made by a script that uses the same
+   code, from the packages that were downloaded for V1.0.
+ - Installing without the offline bundle, with packages from the internet.
+ - Windows 11, Linux and macOS.
+ - The window of GNU Radio Companion itself: the flowgraphs were compiled by its compiler (grcc) and run.
+ - Films without FFmpeg (Windows then makes the .mp4 file itself), and films on Linux.
+ - The pictures in the manuals are V1.2's: only the new button is missing in them.
+
+======================================================================================================================
+THE V1.2 REPORT
+
+Magnetometer Neural Studio V1.2 BETA (251226) - release test report
+
+Date:   25 December 2026
+PC:     Windows 10 Pro (64-bit), shared with many other programs during the tests, so times are not typical
+Files:  an unpacked copy of this release, in a folder with a space in its path
+Method: a test program presses the buttons of the real window, without showing it on the screen, and compares what the
+        window and the files say with figures from a separate run
+
+
+WHAT PASSED
+
+ 1. The invented example, made twice in separate folders: the same recordings, the same network and the same 3D page,
+    byte for byte. The program finds what was hidden in it (chapter 9 of the manuals).
+ 2. The clock code on made-up files: winter, summer, both change days, a setting lowered during a recording, a PC on UTC,
+    a PC changed to UTC, a wrong choice (it warns), a copied file (it says it cannot check it), and an impossible number in
+    the file's header.
+ 3. Main flowgraph, Standalone engine, Python 3.14: 59 checks, 0 failed. "Try the invented example", the network of the
+    example, training, using the saved network again, two days of recordings (too few to train: everything but the network
+    is done and the program says so), the offline bundle's choice of results, the three manual buttons, a data folder that
+    does not exist.
+ 4. Small-blocks flowgraph, Standalone engine, Python 3.14, with training: 44 checks, 0 failed.
+ 5. Main flowgraph, Standalone engine, the Python that LRO programs share (3.13, no PyTorch): 42 checks, 0 failed. Asked to
+    train, the program does everything but the network and says that PyTorch is missing.
+ 6. Main flowgraph, Standalone engine, the Python made by the installer from an offline bundle (3.12), with training:
+    44 checks, 0 failed.
+ 7. Main flowgraph compiled by grcc and run in GNU Radio 3.10.12 (radioconda, Python 3.12): 36 checks, 0 failed.
+ 8. Small-blocks flowgraph compiled by grcc and run in GNU Radio 3.10.12, with training: 51 checks, 0 failed.
+    All these runs gave the figures of the results in this release.
+ 9. The 348 recordings of Lichfield Radio Observatory (only read; not in this release) with the network trained on them, in
+    the main flowgraph (62 checks) and the small-blocks flowgraph in GNU Radio (26 checks): 0 failed, every choice of clock.
+    V1.2 gives the same figures as V1.1. One differs a little: the quiet noise of channel 2 (5.07 mV, it was 5.18 mV), which
+    V1.2 works out in another way.
+10. The start files of the Standalone version, its check file and the warning about changed flowgraphs: OK. Each .bat was
+    started as a double-click would, and its window opened.
+11. The installer with an offline bundle, without internet: 12 checks, 0 failed. It installed everything from the bundle,
+    PyTorch too, and its self-test passed.
+12. The self-test in Python 3.12, 3.13 and 3.14: OK.
+13. The command lines of chapter 11 of the manuals, with the Standalone's Python and with radioconda's: OK, with the
+    same figures and the same 3D page as in this release.
+14. The 3D page of this release in Microsoft Edge: all five views of both channels, no errors, nothing fetched from the internet.
+15. The three Word manuals: every page looked at; the copies inside the program are the same as those in the folder Manuals.
+16. What is not in this release. Every part of it was opened, also the parts packed inside the flowgraphs, the Word files and the
+    ZIP: no recording made at Lichfield, no network trained on one, none of their results by hour or by day of the week, and
+    no picture made from them.
+
+
+WHAT WAS NOT TESTED
+
+ - Windows 11.
+ - The installer over the internet, and the Miniforge installer itself (only its checksum). Test 11 built the same Miniforge
+   in a scratch folder by another way, because this PC's own is shared with other programs.
+ - Making an offline bundle from the program with downloads. The bundle was made with the packages downloaded for V1.0.
+ - Opening the flowgraphs by hand in the window of GNU Radio Companion. grcc uses the same code to read and compile them.
+ - Magnetometers other than Lichfield's, and other versions of Radio-SkyPipe.
+
+
+KNOWN LIMITS
+
+ - The invented example is tidier than a real record. Its scores say that the program works, not how well it will do on yours.
+ - If Radio-SkyPipe's time setting is raised while a recording runs, the file does not show it, and the part before the change
+   stays an hour out. No Lichfield file has this.
+ - Start the Standalone version with its .bat files. Started directly with python.exe, the shared Python can pick up an old
+   libiomp5md.dll that another program left in C:\Windows\System32, and the program then stops without a message.
+ - The installer always uses C:\EzRA_GUI_runtime\miniforge3, as other LRO programs do. An offline bundle carries PyTorch for Python 3.12
+   only. If that folder already has another Python, everything works except training.
+ - GNU Radio says "This flow graph may not have flow control". It can be ignored: the program works on files.
+
+
+HONEST RESULT
+
+At Lichfield the sensor was off scale for most of the record (CH1 87.9%, CH2 93.3% of the minutes logged), and what is left is
+mostly local, man-made disturbance. No reliable daily curve was found. V1.2 leaves out the results that showed the daily and
+weekly pattern of local disturbance.

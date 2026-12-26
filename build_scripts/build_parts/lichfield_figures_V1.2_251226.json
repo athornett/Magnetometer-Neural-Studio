@@ -1,0 +1,53 @@
+{
+ "what": "Figures of the Lichfield recordings that the texts quote. Results by hour or by day of the week are left out on purpose.",
+ "first_day": "2024-10-19",
+ "last_day": "2026-05-18",
+ "files": 348,
+ "files_put_right": 196,
+ "save_time_agrees": 348,
+ "worst_minutes_from_save_time": 0.73,
+ "periods": [
+  {
+   "first": "2024-10-27",
+   "last": "2024-12-07",
+   "files": 42,
+   "minutes_added": 60
+  },
+  {
+   "first": "2025-10-26",
+   "last": "2026-03-28",
+   "files": 154,
+   "minutes_added": 60
+  }
+ ],
+ "channels": [
+  {
+   "logged_minutes": 478340,
+   "in_range": 0.1092,
+   "off_scale": 0.8786
+  },
+  {
+   "logged_minutes": 478340,
+   "in_range": 0.0611,
+   "off_scale": 0.9326
+  }
+ ],
+ "network_test_weeks": {
+  "hours": 298,
+  "jumps_explained_rhythm": -0.1516,
+  "jumps_explained_network": 0.1928,
+  "noise_explained_rhythm": -0.2209,
+  "noise_explained_network": 0.0641
+ },
+ "daily_curve": [
+  {
+   "whole_days": 13,
+   "explained_left_out": -0.0313
+  },
+  {
+   "whole_days": 7,
+   "explained_left_out": 0.0234
+  }
+ ],
+ "first_run_minutes": 7
+}
